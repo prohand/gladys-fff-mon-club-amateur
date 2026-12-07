@@ -8,8 +8,8 @@
     "de": "Spiele, Ergebnisse und Tabellen der Teams Ihres französischen Amateurfußballvereins.",
     "es": "Partidos, resultados y clasificaciones de los equipos de su club de fútbol amateur."
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/prohand/gladys-fff-mon-club-amateur:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/prohand/gladys-fff-mon-club-amateur:1.1.0",
   "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-fff-mon-club-amateur/main/cover.png",
   "categories": ["leisure"],
@@ -139,39 +139,79 @@
           "key": "team",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Team", "fr": "Équipe", "de": "Mannschaft", "es": "Equipo" }
+          "label": {
+            "en": "Team",
+            "fr": "Équipe",
+            "de": "Mannschaft",
+            "es": "Equipo"
+          }
         },
         {
           "key": "outcome",
           "type": "multi_select",
-          "label": { "en": "Outcome", "fr": "Issue", "de": "Ausgang", "es": "Resultado" },
+          "label": {
+            "en": "Outcome",
+            "fr": "Issue",
+            "de": "Ausgang",
+            "es": "Resultado"
+          },
           "options": [
             {
               "value": "win",
-              "label": { "en": "Win", "fr": "Victoire", "de": "Sieg", "es": "Victoria" }
+              "label": {
+                "en": "Win",
+                "fr": "Victoire",
+                "de": "Sieg",
+                "es": "Victoria"
+              }
             },
             {
               "value": "draw",
-              "label": { "en": "Draw", "fr": "Nul", "de": "Unentschieden", "es": "Empate" }
+              "label": {
+                "en": "Draw",
+                "fr": "Nul",
+                "de": "Unentschieden",
+                "es": "Empate"
+              }
             },
             {
               "value": "loss",
-              "label": { "en": "Loss", "fr": "Défaite", "de": "Niederlage", "es": "Derrota" }
+              "label": {
+                "en": "Loss",
+                "fr": "Défaite",
+                "de": "Niederlage",
+                "es": "Derrota"
+              }
             }
           ]
         },
         {
           "key": "side",
           "type": "multi_select",
-          "label": { "en": "Played", "fr": "Joué", "de": "Gespielt", "es": "Jugado" },
+          "label": {
+            "en": "Played",
+            "fr": "Joué",
+            "de": "Gespielt",
+            "es": "Jugado"
+          },
           "options": [
             {
               "value": "home",
-              "label": { "en": "At home", "fr": "À domicile", "de": "Zu Hause", "es": "En casa" }
+              "label": {
+                "en": "At home",
+                "fr": "À domicile",
+                "de": "Zu Hause",
+                "es": "En casa"
+              }
             },
             {
               "value": "away",
-              "label": { "en": "Away", "fr": "À l'extérieur", "de": "Auswärts", "es": "Fuera" }
+              "label": {
+                "en": "Away",
+                "fr": "À l'extérieur",
+                "de": "Auswärts",
+                "es": "Fuera"
+              }
             }
           ]
         }
@@ -180,17 +220,32 @@
         {
           "key": "team_name",
           "type": "string",
-          "label": { "en": "Team", "fr": "Équipe", "de": "Mannschaft", "es": "Equipo" }
+          "label": {
+            "en": "Team",
+            "fr": "Équipe",
+            "de": "Mannschaft",
+            "es": "Equipo"
+          }
         },
         {
           "key": "opponent",
           "type": "string",
-          "label": { "en": "Opponent", "fr": "Adversaire", "de": "Gegner", "es": "Rival" }
+          "label": {
+            "en": "Opponent",
+            "fr": "Adversaire",
+            "de": "Gegner",
+            "es": "Rival"
+          }
         },
         {
           "key": "score",
           "type": "string",
-          "label": { "en": "Score", "fr": "Score", "de": "Ergebnis", "es": "Marcador" }
+          "label": {
+            "en": "Score",
+            "fr": "Score",
+            "de": "Ergebnis",
+            "es": "Marcador"
+          }
         },
         {
           "key": "goals_for",
@@ -243,20 +298,40 @@
           "key": "team",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Team", "fr": "Équipe", "de": "Mannschaft", "es": "Equipo" }
+          "label": {
+            "en": "Team",
+            "fr": "Équipe",
+            "de": "Mannschaft",
+            "es": "Equipo"
+          }
         },
         {
           "key": "side",
           "type": "multi_select",
-          "label": { "en": "Played", "fr": "Joué", "de": "Gespielt", "es": "Jugado" },
+          "label": {
+            "en": "Played",
+            "fr": "Joué",
+            "de": "Gespielt",
+            "es": "Jugado"
+          },
           "options": [
             {
               "value": "home",
-              "label": { "en": "At home", "fr": "À domicile", "de": "Zu Hause", "es": "En casa" }
+              "label": {
+                "en": "At home",
+                "fr": "À domicile",
+                "de": "Zu Hause",
+                "es": "En casa"
+              }
             },
             {
               "value": "away",
-              "label": { "en": "Away", "fr": "À l'extérieur", "de": "Auswärts", "es": "Fuera" }
+              "label": {
+                "en": "Away",
+                "fr": "À l'extérieur",
+                "de": "Auswärts",
+                "es": "Fuera"
+              }
             }
           ]
         }
@@ -265,12 +340,22 @@
         {
           "key": "team_name",
           "type": "string",
-          "label": { "en": "Team", "fr": "Équipe", "de": "Mannschaft", "es": "Equipo" }
+          "label": {
+            "en": "Team",
+            "fr": "Équipe",
+            "de": "Mannschaft",
+            "es": "Equipo"
+          }
         },
         {
           "key": "opponent",
           "type": "string",
-          "label": { "en": "Opponent", "fr": "Adversaire", "de": "Gegner", "es": "Rival" }
+          "label": {
+            "en": "Opponent",
+            "fr": "Adversaire",
+            "de": "Gegner",
+            "es": "Rival"
+          }
         },
         {
           "key": "kickoff",
@@ -285,7 +370,12 @@
         {
           "key": "venue",
           "type": "string",
-          "label": { "en": "Pitch", "fr": "Terrain", "de": "Spielort", "es": "Campo" }
+          "label": {
+            "en": "Pitch",
+            "fr": "Terrain",
+            "de": "Spielort",
+            "es": "Campo"
+          }
         },
         {
           "key": "competition",
@@ -328,12 +418,22 @@
           "key": "team",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Team", "fr": "Équipe", "de": "Mannschaft", "es": "Equipo" }
+          "label": {
+            "en": "Team",
+            "fr": "Équipe",
+            "de": "Mannschaft",
+            "es": "Equipo"
+          }
         },
         {
           "key": "change",
           "type": "multi_select",
-          "label": { "en": "Change", "fr": "Changement", "de": "Änderung", "es": "Cambio" },
+          "label": {
+            "en": "Change",
+            "fr": "Changement",
+            "de": "Änderung",
+            "es": "Cambio"
+          },
           "options": [
             {
               "value": "moved",
@@ -346,7 +446,12 @@
             },
             {
               "value": "postponed",
-              "label": { "en": "Postponed", "fr": "Reporté", "de": "Verschoben", "es": "Aplazado" }
+              "label": {
+                "en": "Postponed",
+                "fr": "Reporté",
+                "de": "Verschoben",
+                "es": "Aplazado"
+              }
             }
           ]
         }
@@ -355,12 +460,22 @@
         {
           "key": "team_name",
           "type": "string",
-          "label": { "en": "Team", "fr": "Équipe", "de": "Mannschaft", "es": "Equipo" }
+          "label": {
+            "en": "Team",
+            "fr": "Équipe",
+            "de": "Mannschaft",
+            "es": "Equipo"
+          }
         },
         {
           "key": "opponent",
           "type": "string",
-          "label": { "en": "Opponent", "fr": "Adversaire", "de": "Gegner", "es": "Rival" }
+          "label": {
+            "en": "Opponent",
+            "fr": "Adversaire",
+            "de": "Gegner",
+            "es": "Rival"
+          }
         },
         {
           "key": "previous_kickoff",
@@ -415,7 +530,12 @@
         {
           "key": "teams",
           "type": "number",
-          "label": { "en": "Teams", "fr": "Équipes", "de": "Mannschaften", "es": "Equipos" }
+          "label": {
+            "en": "Teams",
+            "fr": "Équipes",
+            "de": "Mannschaften",
+            "es": "Equipos"
+          }
         },
         {
           "key": "upcoming_matches",
@@ -449,7 +569,12 @@
           "key": "team",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Team", "fr": "Équipe", "de": "Mannschaft", "es": "Equipo" },
+          "label": {
+            "en": "Team",
+            "fr": "Équipe",
+            "de": "Mannschaft",
+            "es": "Equipo"
+          },
           "required": true
         }
       ],
@@ -467,7 +592,12 @@
         {
           "key": "opponent",
           "type": "string",
-          "label": { "en": "Opponent", "fr": "Adversaire", "de": "Gegner", "es": "Rival" }
+          "label": {
+            "en": "Opponent",
+            "fr": "Adversaire",
+            "de": "Gegner",
+            "es": "Rival"
+          }
         },
         {
           "key": "side",
@@ -512,7 +642,12 @@
         {
           "key": "venue",
           "type": "string",
-          "label": { "en": "Pitch", "fr": "Terrain", "de": "Spielort", "es": "Campo" }
+          "label": {
+            "en": "Pitch",
+            "fr": "Terrain",
+            "de": "Spielort",
+            "es": "Campo"
+          }
         },
         {
           "key": "competition",
@@ -546,7 +681,12 @@
           "key": "team",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Team", "fr": "Équipe", "de": "Mannschaft", "es": "Equipo" },
+          "label": {
+            "en": "Team",
+            "fr": "Équipe",
+            "de": "Mannschaft",
+            "es": "Equipo"
+          },
           "required": true
         }
       ],
@@ -564,7 +704,12 @@
         {
           "key": "opponent",
           "type": "string",
-          "label": { "en": "Opponent", "fr": "Adversaire", "de": "Gegner", "es": "Rival" }
+          "label": {
+            "en": "Opponent",
+            "fr": "Adversaire",
+            "de": "Gegner",
+            "es": "Rival"
+          }
         },
         {
           "key": "side",
@@ -579,7 +724,12 @@
         {
           "key": "score",
           "type": "string",
-          "label": { "en": "Score", "fr": "Score", "de": "Ergebnis", "es": "Marcador" }
+          "label": {
+            "en": "Score",
+            "fr": "Score",
+            "de": "Ergebnis",
+            "es": "Marcador"
+          }
         },
         {
           "key": "goals_for",

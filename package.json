@@ -1,6 +1,6 @@
 {
   "name": "gladys-fff-mon-club-amateur",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Gladys Assistant integration: matches, results and standings of a French amateur football club (FFF).",
   "type": "module",
