@@ -3,177 +3,658 @@
   "type": "device",
   "name": "FFF – mon club amateur",
   "description": {
-    "en": "Matchs des clubs amateurs (sur le modèle FFHandball)",
-    "fr": "Intégration FFF – mon club amateur pour Gladys Assistant.",
-    "de": "FFF – mon club amateur-Integration für Gladys Assistant.",
-    "es": "Integración de FFF – mon club amateur para Gladys Assistant."
+    "en": "Matches, results and standings of your French amateur football club teams.",
+    "fr": "Matchs, résultats et classements des équipes de votre club de football amateur.",
+    "de": "Spiele, Ergebnisse und Tabellen der Teams Ihres französischen Amateurfußballvereins.",
+    "es": "Partidos, resultados y clasificaciones de los equipos de su club de fútbol amateur."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/prohand/gladys-fff-mon-club-amateur:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-fff-mon-club-amateur/main/cover.png",
   "categories": ["leisure"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
+  "countries": ["FR"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Find your club",
+        "fr": "Trouver votre club",
+        "de": "Ihren Verein finden",
+        "es": "Encontrar su club"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Search your club on fff.fr and open its page: the club number is in the address (…/competition/club/503959-u-s-hindisheim/… → 503959). You can also paste the whole address. No account needed: the data is public.",
+        "fr": "Cherchez votre club sur fff.fr et ouvrez sa page : le numéro du club est dans l'adresse (…/competition/club/503959-u-s-hindisheim/… → 503959). Vous pouvez aussi coller l'adresse entière. Aucun compte requis : les données sont publiques.",
+        "de": "Suchen Sie Ihren Verein auf fff.fr und öffnen Sie seine Seite: Die Vereinsnummer steht in der Adresse (…/competition/club/503959-u-s-hindisheim/… → 503959). Sie können auch die ganze Adresse einfügen. Kein Konto nötig: Die Daten sind öffentlich.",
+        "es": "Busque su club en fff.fr y abra su página: el número del club está en la dirección (…/competition/club/503959-u-s-hindisheim/… → 503959). También puede pegar la dirección completa. Sin cuenta: los datos son públicos."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.fff.fr/3-les-clubs/index.html",
+          "label": {
+            "en": "Search a club on fff.fr",
+            "fr": "Chercher un club sur fff.fr",
+            "de": "Verein auf fff.fr suchen",
+            "es": "Buscar un club en fff.fr"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "club_id",
+      "type": "string",
+      "label": {
+        "en": "FFF club number",
+        "fr": "Numéro FFF du club",
+        "de": "FFF-Vereinsnummer",
+        "es": "Número FFF del club"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "The number in the club page address on fff.fr, or the whole address.",
+        "fr": "Le numéro dans l'adresse de la page du club sur fff.fr, ou l'adresse entière.",
+        "de": "Die Nummer in der Adresse der Vereinsseite auf fff.fr oder die ganze Adresse.",
+        "es": "El número en la dirección de la página del club en fff.fr, o la dirección completa."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "placeholder": {
+        "en": "e.g. 503959",
+        "fr": "ex. 503959",
+        "de": "z. B. 503959",
+        "es": "p. ej. 503959"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the club matches are read, in seconds (10 minutes minimum).",
+        "fr": "Fréquence de lecture des matchs du club, en secondes (10 minutes minimum).",
+        "de": "Wie oft die Spiele des Vereins gelesen werden, in Sekunden (mindestens 10 Minuten).",
+        "es": "Frecuencia de lectura de los partidos del club, en segundos (10 minutos mínimo)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 1800,
+      "min": 600,
+      "max": 86400
+    },
+    {
+      "key": "reminder_hours",
+      "type": "number",
+      "label": {
+        "en": "Match reminder (hours before)",
+        "fr": "Rappel de match (heures avant)",
+        "de": "Spielerinnerung (Stunden vorher)",
+        "es": "Recordatorio de partido (horas antes)"
+      },
+      "description": {
+        "en": "When the \"Match coming up\" scene trigger fires, in hours before kick-off.",
+        "fr": "Quand le déclencheur de scène « Match à venir » se déclenche, en heures avant le coup d'envoi.",
+        "de": "Wann der Szenenauslöser „Spiel steht an“ auslöst, in Stunden vor dem Anpfiff.",
+        "es": "Cuándo se activa el disparador de escena «Partido próximo», en horas antes del saque inicial."
+      },
+      "required": false,
+      "default": 24,
+      "min": 1,
+      "max": 168
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the club number",
+        "fr": "Tester le numéro du club",
+        "de": "Vereinsnummer testen",
+        "es": "Probar el número del club"
+      },
+      "timeout_seconds": 60
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "match_result",
+      "label": {
+        "en": "Match result published",
+        "fr": "Résultat de match publié",
+        "de": "Spielergebnis veröffentlicht",
+        "es": "Resultado de partido publicado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The final score of a team's match was published by the FFF.",
+        "fr": "Le score final d'un match d'une équipe a été publié par la FFF.",
+        "de": "Das Endergebnis eines Spiels einer Mannschaft wurde vom FFF veröffentlicht.",
+        "es": "La FFF publicó el resultado final de un partido de un equipo."
       },
       "fields": [
         {
-          "key": "device",
+          "key": "team",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": { "en": "Team", "fr": "Équipe", "de": "Mannschaft", "es": "Equipo" }
         },
         {
-          "key": "target",
+          "key": "outcome",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": { "en": "Outcome", "fr": "Issue", "de": "Ausgang", "es": "Resultado" },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "win",
+              "label": { "en": "Win", "fr": "Victoire", "de": "Sieg", "es": "Victoria" }
+            },
+            {
+              "value": "draw",
+              "label": { "en": "Draw", "fr": "Nul", "de": "Unentschieden", "es": "Empate" }
+            },
+            {
+              "value": "loss",
+              "label": { "en": "Loss", "fr": "Défaite", "de": "Niederlage", "es": "Derrota" }
+            }
+          ]
+        },
+        {
+          "key": "side",
+          "type": "multi_select",
+          "label": { "en": "Played", "fr": "Joué", "de": "Gespielt", "es": "Jugado" },
+          "options": [
+            {
+              "value": "home",
+              "label": { "en": "At home", "fr": "À domicile", "de": "Zu Hause", "es": "En casa" }
+            },
+            {
+              "value": "away",
+              "label": { "en": "Away", "fr": "À l'extérieur", "de": "Auswärts", "es": "Fuera" }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "team_name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": { "en": "Team", "fr": "Équipe", "de": "Mannschaft", "es": "Equipo" }
+        },
+        {
+          "key": "opponent",
+          "type": "string",
+          "label": { "en": "Opponent", "fr": "Adversaire", "de": "Gegner", "es": "Rival" }
+        },
+        {
+          "key": "score",
+          "type": "string",
+          "label": { "en": "Score", "fr": "Score", "de": "Ergebnis", "es": "Marcador" }
+        },
+        {
+          "key": "goals_for",
+          "type": "number",
+          "label": {
+            "en": "Goals scored",
+            "fr": "Buts marqués",
+            "de": "Erzielte Tore",
+            "es": "Goles marcados"
+          }
+        },
+        {
+          "key": "goals_against",
+          "type": "number",
+          "label": {
+            "en": "Goals conceded",
+            "fr": "Buts encaissés",
+            "de": "Gegentore",
+            "es": "Goles encajados"
+          }
+        },
+        {
+          "key": "competition",
+          "type": "string",
+          "label": {
+            "en": "Competition",
+            "fr": "Compétition",
+            "de": "Wettbewerb",
+            "es": "Competición"
+          }
+        }
+      ]
+    },
+    {
+      "key": "match_upcoming",
+      "label": {
+        "en": "Match coming up",
+        "fr": "Match à venir",
+        "de": "Spiel steht an",
+        "es": "Partido próximo"
+      },
+      "description": {
+        "en": "A team plays soon: fires once per match, the configured number of hours before kick-off.",
+        "fr": "Une équipe joue bientôt : une fois par match, le nombre d'heures configuré avant le coup d'envoi.",
+        "de": "Eine Mannschaft spielt bald: einmal pro Spiel, die eingestellte Anzahl Stunden vor Anpfiff.",
+        "es": "Un equipo juega pronto: una vez por partido, las horas configuradas antes del saque inicial."
+      },
+      "fields": [
+        {
+          "key": "team",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "Team", "fr": "Équipe", "de": "Mannschaft", "es": "Equipo" }
+        },
+        {
+          "key": "side",
+          "type": "multi_select",
+          "label": { "en": "Played", "fr": "Joué", "de": "Gespielt", "es": "Jugado" },
+          "options": [
+            {
+              "value": "home",
+              "label": { "en": "At home", "fr": "À domicile", "de": "Zu Hause", "es": "En casa" }
+            },
+            {
+              "value": "away",
+              "label": { "en": "Away", "fr": "À l'extérieur", "de": "Auswärts", "es": "Fuera" }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "team_name",
+          "type": "string",
+          "label": { "en": "Team", "fr": "Équipe", "de": "Mannschaft", "es": "Equipo" }
+        },
+        {
+          "key": "opponent",
+          "type": "string",
+          "label": { "en": "Opponent", "fr": "Adversaire", "de": "Gegner", "es": "Rival" }
+        },
+        {
+          "key": "kickoff",
+          "type": "string",
+          "label": {
+            "en": "Kick-off (ISO date)",
+            "fr": "Coup d'envoi (date ISO)",
+            "de": "Anpfiff (ISO-Datum)",
+            "es": "Saque inicial (fecha ISO)"
+          }
+        },
+        {
+          "key": "venue",
+          "type": "string",
+          "label": { "en": "Pitch", "fr": "Terrain", "de": "Spielort", "es": "Campo" }
+        },
+        {
+          "key": "competition",
+          "type": "string",
+          "label": {
+            "en": "Competition",
+            "fr": "Compétition",
+            "de": "Wettbewerb",
+            "es": "Competición"
+          }
+        },
+        {
+          "key": "hours_left",
+          "type": "number",
+          "label": {
+            "en": "Hours before kick-off",
+            "fr": "Heures avant le coup d'envoi",
+            "de": "Stunden bis Anpfiff",
+            "es": "Horas antes del saque"
+          }
+        }
+      ]
+    },
+    {
+      "key": "match_rescheduled",
+      "label": {
+        "en": "Match rescheduled",
+        "fr": "Match reprogrammé",
+        "de": "Spiel verlegt",
+        "es": "Partido reprogramado"
+      },
+      "description": {
+        "en": "An upcoming match changed date or time, or was postponed.",
+        "fr": "Un match à venir a changé de date ou d'heure, ou a été reporté.",
+        "de": "Ein anstehendes Spiel hat Datum oder Uhrzeit geändert oder wurde verschoben.",
+        "es": "Un partido próximo cambió de fecha u hora, o fue aplazado."
+      },
+      "fields": [
+        {
+          "key": "team",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "Team", "fr": "Équipe", "de": "Mannschaft", "es": "Equipo" }
+        },
+        {
+          "key": "change",
+          "type": "multi_select",
+          "label": { "en": "Change", "fr": "Changement", "de": "Änderung", "es": "Cambio" },
+          "options": [
+            {
+              "value": "moved",
+              "label": {
+                "en": "New date or time",
+                "fr": "Nouvelle date ou heure",
+                "de": "Neues Datum oder Uhrzeit",
+                "es": "Nueva fecha u hora"
+              }
+            },
+            {
+              "value": "postponed",
+              "label": { "en": "Postponed", "fr": "Reporté", "de": "Verschoben", "es": "Aplazado" }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "team_name",
+          "type": "string",
+          "label": { "en": "Team", "fr": "Équipe", "de": "Mannschaft", "es": "Equipo" }
+        },
+        {
+          "key": "opponent",
+          "type": "string",
+          "label": { "en": "Opponent", "fr": "Adversaire", "de": "Gegner", "es": "Rival" }
+        },
+        {
+          "key": "previous_kickoff",
+          "type": "string",
+          "label": {
+            "en": "Previous kick-off (ISO date)",
+            "fr": "Ancien coup d'envoi (date ISO)",
+            "de": "Bisheriger Anpfiff (ISO-Datum)",
+            "es": "Saque inicial anterior (fecha ISO)"
+          }
+        },
+        {
+          "key": "new_kickoff",
+          "type": "string",
+          "label": {
+            "en": "New kick-off (ISO date, empty if postponed)",
+            "fr": "Nouveau coup d'envoi (date ISO, vide si reporté)",
+            "de": "Neuer Anpfiff (ISO-Datum, leer wenn verschoben)",
+            "es": "Nuevo saque inicial (fecha ISO, vacío si aplazado)"
+          }
+        },
+        {
+          "key": "competition",
+          "type": "string",
+          "label": {
+            "en": "Competition",
+            "fr": "Compétition",
+            "de": "Wettbewerb",
+            "es": "Competición"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh",
+      "label": {
+        "en": "Refresh the club matches",
+        "fr": "Rafraîchir les matchs du club",
+        "de": "Spiele des Vereins aktualisieren",
+        "es": "Actualizar los partidos del club"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the matches and results on the FFF website now.",
+        "fr": "Lit maintenant les matchs et résultats sur le site de la FFF.",
+        "de": "Liest jetzt die Spiele und Ergebnisse auf der FFF-Website.",
+        "es": "Lee ahora los partidos y resultados en la web de la FFF."
+      },
+      "timeout_seconds": 60,
+      "outputs": [
+        {
+          "key": "teams",
+          "type": "number",
+          "label": { "en": "Teams", "fr": "Équipes", "de": "Mannschaften", "es": "Equipos" }
+        },
+        {
+          "key": "upcoming_matches",
+          "type": "number",
+          "label": {
+            "en": "Upcoming matches",
+            "fr": "Matchs à venir",
+            "de": "Anstehende Spiele",
+            "es": "Partidos por jugar"
+          }
+        }
+      ]
+    },
+    {
+      "key": "get_next_match",
+      "label": {
+        "en": "Get the next match of a team",
+        "fr": "Lire le prochain match d'une équipe",
+        "de": "Nächstes Spiel einer Mannschaft lesen",
+        "es": "Leer el próximo partido de un equipo"
+      },
+      "description": {
+        "en": "Opponent, kick-off and pitch of the team's next match, for the following actions.",
+        "fr": "Adversaire, coup d'envoi et terrain du prochain match de l'équipe, pour les actions suivantes.",
+        "de": "Gegner, Anpfiff und Spielort des nächsten Spiels der Mannschaft, für die folgenden Aktionen.",
+        "es": "Rival, saque inicial y campo del próximo partido del equipo, para las acciones siguientes."
+      },
+      "timeout_seconds": 60,
       "fields": [
         {
-          "key": "device",
+          "key": "team",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": { "en": "Team", "fr": "Équipe", "de": "Mannschaft", "es": "Equipo" },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "found",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Match found",
+            "fr": "Match trouvé",
+            "de": "Spiel gefunden",
+            "es": "Partido encontrado"
+          }
+        },
+        {
+          "key": "opponent",
+          "type": "string",
+          "label": { "en": "Opponent", "fr": "Adversaire", "de": "Gegner", "es": "Rival" }
+        },
+        {
+          "key": "side",
+          "type": "string",
+          "label": {
+            "en": "Home or away (home/away)",
+            "fr": "Domicile ou extérieur (home/away)",
+            "de": "Heim oder auswärts (home/away)",
+            "es": "Local o visitante (home/away)"
+          }
+        },
+        {
+          "key": "kickoff",
+          "type": "string",
+          "label": {
+            "en": "Kick-off (ISO date)",
+            "fr": "Coup d'envoi (date ISO)",
+            "de": "Anpfiff (ISO-Datum)",
+            "es": "Saque inicial (fecha ISO)"
+          }
+        },
+        {
+          "key": "kickoff_text",
+          "type": "string",
+          "label": {
+            "en": "Kick-off (text)",
+            "fr": "Coup d'envoi (texte)",
+            "de": "Anpfiff (Text)",
+            "es": "Saque inicial (texto)"
+          }
+        },
+        {
+          "key": "days_left",
+          "type": "number",
+          "label": {
+            "en": "Days before the match",
+            "fr": "Jours avant le match",
+            "de": "Tage bis zum Spiel",
+            "es": "Días antes del partido"
+          }
+        },
+        {
+          "key": "venue",
+          "type": "string",
+          "label": { "en": "Pitch", "fr": "Terrain", "de": "Spielort", "es": "Campo" }
+        },
+        {
+          "key": "competition",
+          "type": "string",
+          "label": {
+            "en": "Competition",
+            "fr": "Compétition",
+            "de": "Wettbewerb",
+            "es": "Competición"
+          }
+        }
+      ]
+    },
+    {
+      "key": "get_last_result",
+      "label": {
+        "en": "Get the last result of a team",
+        "fr": "Lire le dernier résultat d'une équipe",
+        "de": "Letztes Ergebnis einer Mannschaft lesen",
+        "es": "Leer el último resultado de un equipo"
+      },
+      "description": {
+        "en": "Score and opponent of the team's last match, for the following actions.",
+        "fr": "Score et adversaire du dernier match de l'équipe, pour les actions suivantes.",
+        "de": "Ergebnis und Gegner des letzten Spiels der Mannschaft, für die folgenden Aktionen.",
+        "es": "Marcador y rival del último partido del equipo, para las acciones siguientes."
+      },
+      "timeout_seconds": 60,
+      "fields": [
+        {
+          "key": "team",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "Team", "fr": "Équipe", "de": "Mannschaft", "es": "Equipo" },
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "found",
+          "type": "boolean",
+          "label": {
+            "en": "Result found",
+            "fr": "Résultat trouvé",
+            "de": "Ergebnis gefunden",
+            "es": "Resultado encontrado"
+          }
+        },
+        {
+          "key": "opponent",
+          "type": "string",
+          "label": { "en": "Opponent", "fr": "Adversaire", "de": "Gegner", "es": "Rival" }
+        },
+        {
+          "key": "side",
+          "type": "string",
+          "label": {
+            "en": "Home or away (home/away)",
+            "fr": "Domicile ou extérieur (home/away)",
+            "de": "Heim oder auswärts (home/away)",
+            "es": "Local o visitante (home/away)"
+          }
+        },
+        {
+          "key": "score",
+          "type": "string",
+          "label": { "en": "Score", "fr": "Score", "de": "Ergebnis", "es": "Marcador" }
+        },
+        {
+          "key": "goals_for",
+          "type": "number",
+          "label": {
+            "en": "Goals scored",
+            "fr": "Buts marqués",
+            "de": "Erzielte Tore",
+            "es": "Goles marcados"
+          }
+        },
+        {
+          "key": "goals_against",
+          "type": "number",
+          "label": {
+            "en": "Goals conceded",
+            "fr": "Buts encaissés",
+            "de": "Gegentore",
+            "es": "Goles encajados"
+          }
+        },
+        {
+          "key": "outcome",
+          "type": "string",
+          "label": {
+            "en": "Outcome (win/draw/loss)",
+            "fr": "Issue (win/draw/loss)",
+            "de": "Ausgang (win/draw/loss)",
+            "es": "Resultado (win/draw/loss)"
+          }
+        },
+        {
+          "key": "competition",
+          "type": "string",
+          "label": {
+            "en": "Competition",
+            "fr": "Compétition",
+            "de": "Wettbewerb",
+            "es": "Competición"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "club_matches",
+      "label": {
+        "en": "Club matches",
+        "fr": "Matchs du club",
+        "de": "Spiele des Vereins",
+        "es": "Partidos del club"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Next matches, last results and a refresh button, for the club or one team.",
+        "fr": "Prochains matchs, derniers résultats et bouton de rafraîchissement, du club ou d'une équipe.",
+        "de": "Nächste Spiele, letzte Ergebnisse und Aktualisieren-Knopf, für den Verein oder eine Mannschaft.",
+        "es": "Próximos partidos, últimos resultados y botón de actualizar, del club o de un equipo."
+      },
+      "icon": "calendar",
+      "settings": [
+        {
+          "key": "team",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Team (empty: whole club)",
+            "fr": "Équipe (vide : tout le club)",
+            "de": "Mannschaft (leer: ganzer Verein)",
+            "es": "Equipo (vacío: todo el club)"
+          },
+          "required": false
+        }
+      ],
+      "action_timeout_seconds": 60
     }
   ]
 }

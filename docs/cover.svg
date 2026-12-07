@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="534" viewBox="0 0 800 534">
+  <!-- Cover of the FFF – mon club amateur integration: a pitch seen from above,
+       a ball and a scoreboard, in the blue / white / red of French football.
+       Everything is drawn here: no logo, no external image. -->
+  <rect width="800" height="534" fill="#0b2a5b"/>
+  <!-- Pitch stripes -->
+  <g fill="#0e3470">
+    <rect x="0" y="0" width="100" height="534"/>
+    <rect x="200" y="0" width="100" height="534"/>
+    <rect x="400" y="0" width="100" height="534"/>
+    <rect x="600" y="0" width="100" height="534"/>
+  </g>
+  <!-- Pitch lines -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="4">
+    <rect x="30" y="30" width="740" height="474" rx="6"/>
+    <line x1="400" y1="30" x2="400" y2="504"/>
+    <circle cx="400" cy="267" r="70"/>
+    <rect x="30" y="157" width="90" height="220"/>
+    <rect x="680" y="157" width="90" height="220"/>
+  </g>
+  <!-- Tricolour band -->
+  <rect x="0" y="0" width="266" height="12" fill="#1e4fd8"/>
+  <rect x="266" y="0" width="268" height="12" fill="#ffffff"/>
+  <rect x="534" y="0" width="266" height="12" fill="#e1000f"/>
+
+  <!-- Ball -->
+  <g transform="translate(160 205)">
+    <circle r="92" fill="#ffffff"/>
+    <polygon points="0,-30 28.5,-9.3 17.6,24.3 -17.6,24.3 -28.5,-9.3" fill="#0b2a5b"/>
+    <g fill="#0b2a5b">
+      <path d="M 0,-92 L 22,-80 L 14,-60 L -14,-60 L -22,-80 Z"/>
+      <path d="M 87.5,-28.4 L 88,-3 L 67,8 L 58,-18 L 72,-40 Z"/>
+      <path d="M 54,74.5 L 32,86 L 18,70 L 34,47 L 60,52 Z"/>
+      <path d="M -54,74.5 L -60,52 L -34,47 L -18,70 L -32,86 Z"/>
+      <path d="M -87.5,-28.4 L -72,-40 L -58,-18 L -67,8 L -88,-3 Z"/>
+    </g>
+    <g stroke="#0b2a5b" stroke-width="4">
+      <line x1="0" y1="-30" x2="0" y2="-60"/>
+      <line x1="28.5" y1="-9.3" x2="58" y2="-18"/>
+      <line x1="17.6" y1="24.3" x2="34" y2="47"/>
+      <line x1="-17.6" y1="24.3" x2="-34" y2="47"/>
+      <line x1="-28.5" y1="-9.3" x2="-58" y2="-18"/>
+    </g>
+    <circle r="92" fill="none" stroke="#0b2a5b" stroke-width="4"/>
+  </g>
+
+  <!-- Scoreboard -->
+  <g transform="translate(320 128)">
+    <rect width="420" height="150" rx="18" fill="#ffffff"/>
+    <rect width="420" height="40" rx="18" fill="#e1000f"/>
+    <rect y="22" width="420" height="18" fill="#e1000f"/>
+    <text x="210" y="28" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">DIM. 15:00 · JOURNÉE 10</text>
+    <text x="110" y="118" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="64" font-weight="bold" fill="#0b2a5b" text-anchor="middle">3</text>
+    <text x="210" y="112" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="40" font-weight="bold" fill="#8a98b8" text-anchor="middle">–</text>
+    <text x="310" y="118" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="64" font-weight="bold" fill="#0b2a5b" text-anchor="middle">1</text>
+  </g>
+
+  <!-- Name -->
+  <text x="400" y="390" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="52" font-weight="bold" fill="#ffffff" text-anchor="middle">FFF – mon club amateur</text>
+  <text x="400" y="446" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="28" fill="#c9d6f2" text-anchor="middle">Matchs · résultats · classements</text>
+</svg>
