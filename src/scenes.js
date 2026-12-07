@@ -1,41 +1,72 @@
 // -----------------------------------------------------------------------------
-// Scene actions (SDK v0.14+, Gladys 5.1+).
+// Scene actions (manifest `scene_actions`, Gladys 5.1+).
 //
-// A scene action is an OPERATION a scene author places in a scene, with
-// parameters and a result: "identify this device", "take a snapshot", "clean
-// these rooms". Each one is declared in the manifest `scene_actions` field
-// (key, label, `fields` in the config_schema grammar, scalar `outputs`) and
-// handled here, keyed by that same `key`; index.js registers every entry with
-// `gladys.onSceneAction(key, ...)`.
+//   - refresh          fetch the club matches now
+//   - get_next_match   the next match of a team, as scene variables
+//   - get_last_result  the last result of a team, as scene variables
 //
-// Scene TRIGGERS are the other direction ("this happened"): they are fired by
-// the device that observes the event, see src/devices/motionSensor.js.
-//
-// The rules that matter:
-//   - `fields` arrive RESOLVED: scene variables substituted, defaults applied,
-//     validated by the core; a `"source": "devices"` field is the chosen
-//     device external_id;
-//   - resolve an object of the declared `outputs` (scalars only), readable by
-//     the following actions of the scene, or `undefined` for none. Keys not
-//     declared in the manifest are dropped by the core;
-//   - throwing fails THIS action only: the scene logs it and continues. A
-//     scene action is never a condition: return an output and let the scene
-//     author gate on it;
-//   - never fire a scene event as a consequence of a received action: a scene
-//     bound to that event would loop through the integration.
+// Each handler receives the RESOLVED fields and returns the declared outputs
+// (scalars). "No match" is not a failure: the `found` output says it, and the
+// scene author gates the next actions on it. Throwing fails this action only.
+// Never fire a scene event from here: a scene bound to it would loop.
 // -----------------------------------------------------------------------------
 
 import { createLogger } from '@gladysassistant/integration-sdk';
-import { signalDevice } from './devices/index.js';
+import { findTeamByDevice } from './devices/index.js';
+import { daysUntil, formatKickoff } from './format.js';
 
 const logger = createLogger({ name: 'scenes' });
 
+async function teamOf(gladys, service, config, deviceExternalId) {
+  // The scene may run before the first refresh (right after a restart).
+  if (!service.snapshot()) await service.refresh(config);
+  return findTeamByDevice(gladys, service.snapshot(), deviceExternalId);
+}
+
 export const SCENE_ACTIONS = {
-  // The ack is awaited under the action's `timeout_seconds` (15 s in the
-  // manifest), counted from the moment the scene reaches the action.
-  async identify_device(gladys, { fields, config }) {
-    logger.info(`Scene action identify_device <- ${fields.device}`);
-    const signalled = await signalDevice(gladys, fields.device, config);
-    return { signalled };
+  async refresh(gladys, { service, config }) {
+    logger.info('Scene action refresh');
+    const result = await service.refresh(config);
+    return {
+      teams: result.teams ?? 0,
+      upcoming_matches: result.upcoming ?? 0,
+    };
+  },
+
+  async get_next_match(gladys, { fields, service, config }) {
+    const team = await teamOf(gladys, service, config, fields.team);
+    const match = team?.next;
+    if (!match) {
+      return { found: false };
+    }
+    return {
+      found: true,
+      opponent: match.opponent,
+      side: match.side,
+      kickoff: match.kickoff,
+      // French text, ready for a message or a spoken announcement.
+      kickoff_text: formatKickoff(match.kickoff, 'fr'),
+      days_left: Math.max(0, daysUntil(match.kickoff)),
+      venue: match.venue,
+      competition: match.competition,
+    };
+  },
+
+  async get_last_result(gladys, { fields, service, config }) {
+    const team = await teamOf(gladys, service, config, fields.team);
+    const match = team?.last;
+    if (!match) {
+      return { found: false };
+    }
+    return {
+      found: true,
+      opponent: match.opponent,
+      side: match.side,
+      score: `${match.goalsFor}-${match.goalsAgainst}`,
+      goals_for: match.goalsFor,
+      goals_against: match.goalsAgainst,
+      outcome: match.outcome,
+      competition: match.competition,
+    };
   },
 };

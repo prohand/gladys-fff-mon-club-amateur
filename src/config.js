@@ -1,31 +1,34 @@
 // -----------------------------------------------------------------------------
 // Integration configuration.
 //
-// The configuration is filled in by the user in Gladys, from the `config_schema`
-// declared in `gladys-assistant-integration.json`. The SDK fetches it for you
-// (`gladys.getConfig()`) and notifies you of every change through
-// `gladys.onConfigUpdated()`.
-//
-// This module only provides defaults and normalizes the received object, so the
-// rest of the code never has to deal with `undefined`.
+// Filled in by the user from the `config_schema` of the manifest; fetched with
+// `gladys.getConfig()` and pushed again on every change (`onConfigUpdated`).
+// This module provides the defaults and normalizes the received object, so the
+// rest of the code never deals with `undefined` or numbers typed as strings.
 // -----------------------------------------------------------------------------
 
-// Defaults: they MUST stay consistent with the `default` values declared in the
-// `config_schema` of the manifest.
+import { parseClubId } from './fff.js';
+
+// Bounds of the refresh interval, in seconds. The FFF data moves a few times a
+// weekend: ten minutes is plenty, and spares a public API.
+export const POLL_FREQUENCY_MIN = 600;
+export const POLL_FREQUENCY_MAX = 86_400;
+
+// Defaults: they MUST match the `default` values of the manifest config_schema.
 export const DEFAULT_CONFIG = {
-  latitude: 48.8566, // Paris
-  longitude: 2.3522,
-  unit: 'celsius', // 'celsius' | 'fahrenheit'
-  // Seconds between two reads of the polled sensors. Gladys polls at most once
-  // a minute: slower intervals are applied by skipping polls (see
-  // createPoller in src/devices/index.js).
-  poll_frequency: 300,
-  // Reserved key (NOT in config_schema): because the manifest declares both
-  // 'local' and 'cloud' in its `transports` field, Gladys shows a standard
-  // "Prefer the local connection" toggle and sends the user's choice here.
-  // Read-only for the integration; defaults to true.
-  GLADYS_PREFER_LOCAL: true,
+  // FFF club number (in the club page URL on fff.fr). No default: required.
+  club_id: '',
+  // Seconds between two refreshes of the club matches.
+  poll_frequency: 1800,
+  // How long before kick-off the `match_upcoming` scene trigger fires.
+  reminder_hours: 24,
 };
+
+function boundedNumber(value, fallback, min, max) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return fallback;
+  return Math.min(max, Math.max(min, number));
+}
 
 /**
  * Merge the user config with the defaults.
@@ -35,11 +38,14 @@ export function normalizeConfig(raw = {}) {
   return {
     ...DEFAULT_CONFIG,
     ...raw,
-    // Force the types: config may arrive as strings from a form.
-    latitude: Number(raw.latitude ?? DEFAULT_CONFIG.latitude),
-    longitude: Number(raw.longitude ?? DEFAULT_CONFIG.longitude),
-    poll_frequency: Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency),
-    // The preference is a boolean; anything but an explicit false means true.
-    GLADYS_PREFER_LOCAL: raw.GLADYS_PREFER_LOCAL !== false,
+    // Accept the bare number, the "503959-u-s-hindisheim" slug or the URL.
+    club_id: parseClubId(raw.club_id) ?? '',
+    poll_frequency: boundedNumber(
+      raw.poll_frequency,
+      DEFAULT_CONFIG.poll_frequency,
+      POLL_FREQUENCY_MIN,
+      POLL_FREQUENCY_MAX,
+    ),
+    reminder_hours: boundedNumber(raw.reminder_hours, DEFAULT_CONFIG.reminder_hours, 1, 168),
   };
 }
