@@ -6,14 +6,18 @@ import { CLUB_MATCHES_WIDGET, WIDGETS, refreshWidgets } from '../src/widgets.js'
 import { createClubService } from '../src/service.js';
 import { teamDeviceId } from '../src/devices/index.js';
 import { normalizeConfig } from '../src/config.js';
-import { CLUB_ID, clubRoutes, stubFetch } from './fixtures.js';
+import { CLUB_ID, NOW, clubRoutes, stubFetch } from './fixtures.js';
 
 const config = normalizeConfig({ club_id: CLUB_ID });
 const widget = WIDGETS[CLUB_MATCHES_WIDGET];
 
 async function setup({ refresh = true, routes = clubRoutes() } = {}) {
   const gladys = createFakeGladys();
-  const service = createClubService({ gladys, fetchImpl: stubFetch(routes).fetchImpl });
+  const service = createClubService({
+    gladys,
+    fetchImpl: stubFetch(routes).fetchImpl,
+    now: () => NOW,
+  });
   if (refresh) await service.refresh(config);
   const get = (settings = {}, language = 'fr') =>
     widget.get(gladys, { settings, language, units: 'metric', service, config });

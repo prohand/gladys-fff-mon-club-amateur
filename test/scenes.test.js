@@ -6,7 +6,7 @@ import { SCENE_ACTIONS } from '../src/scenes.js';
 import { createClubService } from '../src/service.js';
 import { teamDeviceId } from '../src/devices/index.js';
 import { normalizeConfig } from '../src/config.js';
-import { CLUB_ID, clubRoutes, stubFetch } from './fixtures.js';
+import { CLUB_ID, NOW, clubRoutes, stubFetch } from './fixtures.js';
 
 const manifest = JSON.parse(
   await readFile(new URL('../gladys-assistant-integration.json', import.meta.url), 'utf8'),
@@ -15,7 +15,11 @@ const config = normalizeConfig({ club_id: CLUB_ID });
 
 function setup() {
   const gladys = createFakeGladys();
-  const service = createClubService({ gladys, fetchImpl: stubFetch(clubRoutes()).fetchImpl });
+  const service = createClubService({
+    gladys,
+    fetchImpl: stubFetch(clubRoutes()).fetchImpl,
+    now: () => NOW,
+  });
   // Registered like index.js does, so the SDK runs them as Gladys would.
   for (const [key, handler] of Object.entries(SCENE_ACTIONS)) {
     gladys.onSceneAction(key, (fields) => handler(gladys, { fields, service, config }));
@@ -85,6 +89,10 @@ test('a refused API fails the action, so the scene logs it', async () => {
   const gladys = createFakeGladys();
   const refused = { status: 403, body: '' };
   const routes = { ...clubRoutes(), [`/api/clubs/${CLUB_ID}/calendrier`]: refused };
-  const service = createClubService({ gladys, fetchImpl: stubFetch(routes).fetchImpl });
+  const service = createClubService({
+    gladys,
+    fetchImpl: stubFetch(routes).fetchImpl,
+    now: () => NOW,
+  });
   await assert.rejects(SCENE_ACTIONS.refresh(gladys, { fields: {}, service, config }), /refused/);
 });
