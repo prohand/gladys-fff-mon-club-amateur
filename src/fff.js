@@ -13,6 +13,8 @@
 // a stubbed `fetch` and recorded payloads, never the network.
 // -----------------------------------------------------------------------------
 
+import { dateFormatter } from './dateFormatter.js';
+
 export const FFF_API_URL = 'https://api-dofa.fff.fr';
 
 // Public page of a match on the FFF website, linked from the widget.
@@ -245,7 +247,7 @@ function slug(text) {
  */
 function parisOffsetMinutes(utcMs) {
   const parts = Object.fromEntries(
-    new Intl.DateTimeFormat('en-US', {
+    dateFormatter('en-US', {
       timeZone: FFF_TIME_ZONE,
       hourCycle: 'h23',
       year: 'numeric',

@@ -7,6 +7,7 @@
 // -----------------------------------------------------------------------------
 
 import { FFF_TIME_ZONE } from './fff.js';
+import { dateFormatter } from './dateFormatter.js';
 
 export const LANGUAGES = ['en', 'fr', 'de', 'es'];
 
@@ -27,13 +28,13 @@ export function formatKickoff(iso, language = 'fr') {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return '';
   const locale = LOCALES[language] ?? LOCALES.fr;
-  const day = new Intl.DateTimeFormat(locale, {
+  const day = dateFormatter(locale, {
     timeZone: FFF_TIME_ZONE,
     weekday: 'short',
     day: '2-digit',
     month: '2-digit',
   }).format(date);
-  const time = new Intl.DateTimeFormat(locale, {
+  const time = dateFormatter(locale, {
     timeZone: FFF_TIME_ZONE,
     hour: '2-digit',
     minute: '2-digit',
@@ -48,7 +49,7 @@ export function formatKickoff(iso, language = 'fr') {
  */
 export function daysUntil(iso, now = Date.now()) {
   const dayNumber = (ms) => {
-    const [year, month, day] = new Intl.DateTimeFormat('en-CA', {
+    const [year, month, day] = dateFormatter('en-CA', {
       timeZone: FFF_TIME_ZONE,
       year: 'numeric',
       month: '2-digit',
